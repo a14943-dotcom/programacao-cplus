@@ -14,6 +14,7 @@ int main() {
 
     for (int i = 1; i <= numero; i++) {
         num.push_back(i);
+        cout << i << endl;
     }
    
     for (int numeros : num) {
@@ -23,7 +24,11 @@ int main() {
     if (numero == 0) {
         resultado = 0;
     }
-    cout << "\nO resultado dos numeros que estao na minha lista é: " << resultado << endl;
-
+    
+    if (numero < 0) {
+        
+    } else {
+        cout << "\nO resultado dos numeros que estao na minha lista é: " << resultado << endl;
+    }
     return 0;
 }

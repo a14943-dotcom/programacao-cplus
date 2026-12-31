@@ -1,69 +1,96 @@
 #include <iostream>
 #include <list>
+#include <string>
 
 using namespace std;
 
-list<string> pedido = {};
+list<string> pedidos;
 
-void menu () {
+string pratos[10] = {
+    "Big Arch Bacon",
+    "Big Tasty Bacon Single",
+    "Big Tasty Bacon Double",
+    "McCrispy Hot Honey",
+    "McRoyal Bacon Single",
+    "McRoyal Bacon Double",
+    "McChicken",
+    "CBO",
+    "Big Mac",
+    "Double Cheeseburger"
+};
 
-    int pedido_usuario;
+void novoPedido() {
+    string escolha;
 
-    cout << "====== MC DONALD'S ======";
-    
     cout << "\n------ MENU ------\n";
-    cout << "\n1- Big Arch Bacon";
-    cout << "\n-----------------------------\n";
+    for (int i = 0; i < 10; i++) {
+        cout << i + 1 << " - " << pratos[i] << "\n";
+    }
+    cout << "0 - Voltar\n";
+    cout << "R: ";
+    cin >> escolha;
 
-    cout << "2- Big Tasty Bacon Single";
-    cout << "\n-----------------------------\n";
+    if (escolha == "0") {
+        return;
+    }
 
-    cout << "3- Big Tasty Bacon Double";
-    cout << "\n-----------------------------\n";
-
-    cout << "4- McCrispy Hot Honey";
-    cout << "\n-----------------------------\n";
-
-    cout << "5- McRoyal Bacon Single";
-    cout << "\n-----------------------------\n";
-
-    cout << "6- McRoyal Bacon Double";
-    cout << "\n-----------------------------\n";
-
-    cout << "7- McCrispy Hot Honey";
-    cout << "\n-----------------------------\n";
-
-    cout << "8- CBO";
-    cout << "\n-----------------------------\n";
-
-    cout << "9- Big Mac";
-    cout << "\n-----------------------------\n";
-
-    cout << "10- Double Cheeseburger";
-    cout << "\n-----------------------------\n";
-
-    cout << "\n================================\n";
-
-    for (int i = 0; i <= 2; i++) {
-        cout << "\nPreciso que me diga o seu pedido.\n";
-        cout << "0 = Sair do Programa.\n";
-        cout << "R: ";
-        cin >> pedido_usuario;
-
-        if (pedido_usuario == 0) {
-            break;
+    for (int i = 0; i < 10; i++) {
+        if (escolha == to_string(i + 1)) {
+            pedidos.push_back(pratos[i]);
+            cout << "Pedido adicionado: " << pratos[i] << "\n";
+            return;
         }
-        switch (pedido_usuario) {
-            case 1: 
-                cout << "ola";
-                break;
+    }
+
+    cout << "Prato invalido.\n";
+}
+
+void pedidoSatisfeito() {
+    if (pedidos.empty()) {
+        cout << "\nNao ha pedidos em espera.\n";
+    } else {
+        cout << "\nChef: o prato " << pedidos.front() << " esta pronto!\n";
+        pedidos.pop_front();
+    }
+}
+
+void verPedidos() {
+    if (pedidos.empty()) {
+        cout << "\nLista vazia.\n";
+    } else {
+        cout << "\nPedidos em espera:\n";
+        int posicao = 1;
+        for (string prato : pedidos) {
+            cout << posicao << " - " << prato << "\n";
+            posicao++;
         }
     }
 }
 
 int main() {
+    string opcao;
 
-    menu();
-    
+    while (opcao != "0") {
+        cout << "\n====== MC DONALD'S ======\n";
+        cout << "1 - Novo Pedido\n";
+        cout << "2 - Pedido Satisfeito\n";
+        cout << "3 - Ver Lista de Pedidos\n";
+        cout << "0 - Sair do Programa\n";
+        cout << "R: ";
+        cin >> opcao;
+
+        if (opcao == "1") {
+            novoPedido();
+        } else if (opcao == "2") {
+            pedidoSatisfeito();
+        } else if (opcao == "3") {
+            verPedidos();
+        } else if (opcao == "0") {
+            cout << "Programa encerrado.\n";
+        } else {
+            cout << "Opcao invalida.\n";
+        }
+    }
+
     return 0;
 }

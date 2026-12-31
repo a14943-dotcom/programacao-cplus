@@ -6,6 +6,8 @@ using namespace std;
 
 list<string> pedidos;
 
+string numeros[10] = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10"};
+
 string pratos[10] = {
     "Big Arch Bacon",
     "Big Tasty Bacon Single",
@@ -19,6 +21,7 @@ string pratos[10] = {
     "Double Cheeseburger"
 };
 
+// Novo pedido: o prato entra no FIM da lista
 void novoPedido() {
     string escolha;
 
@@ -34,8 +37,9 @@ void novoPedido() {
         return;
     }
 
+    // procura o numero escolhido
     for (int i = 0; i < 10; i++) {
-        if (escolha == to_string(i + 1)) {
+        if (escolha == numeros[i]) {
             pedidos.push_back(pratos[i]);
             cout << "Pedido adicionado: " << pratos[i] << "\n";
             return;
@@ -45,6 +49,7 @@ void novoPedido() {
     cout << "Prato invalido.\n";
 }
 
+// Pedido satisfeito: sai o PRIMEIRO da lista (FIFO)
 void pedidoSatisfeito() {
     if (pedidos.empty()) {
         cout << "\nNao ha pedidos em espera.\n";
